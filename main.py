@@ -20,22 +20,35 @@ colleague forwards.
 import os
 from pathlib import Path
 
-# The em dash and apostrophe are literal Unicode (U+2014 / U+2019), which is
-# why the line counts exactly 125 characters, not 127.
-LINE = (
-    "I resign as office fire warden \u2014 I spent five years planning "
-    "everyone\u2019s escape, and today I am finally using the plan myself."
-)
 
-# Gate guard: the entry must stay a single line of 1-140 characters.
-assert 1 <= len(LINE) <= 140, "entry line must be 1-140 characters"
-assert "\n" not in LINE and "\r" not in LINE, "entry must be a single line"
-assert LINE.strip(), "entry must not be whitespace-only"
+def build_line():
+    """Return the entry line: one funny resignation letter, one line."""
+    # The em dash and apostrophe are literal Unicode (U+2014 / U+2019),
+    # which is why the line counts exactly 125 characters, not 127.
+    return (
+        "I resign as office fire warden \u2014 I spent five years planning "
+        "everyone\u2019s escape, and today I am finally using the plan myself."
+    )
 
-output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-output_dir.mkdir(parents=True, exist_ok=True)
-(output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
-# Post-write verification: what landed must be exactly the line.
-written = (output_dir / "entry.txt").read_text(encoding="utf-8")
-assert written == LINE, "verification failed: entry.txt does not match the line"
+def main():
+    # Kept in a function (not top-level code) so importing this module
+    # never writes anything: only running it as a script produces output.
+    line = build_line()
+
+    # Gate guard: the entry must stay a single line of 1-140 characters.
+    assert 1 <= len(line) <= 140, "entry line must be 1-140 characters"
+    assert "\n" not in line and "\r" not in line, "entry must be a single line"
+    assert line.strip(), "entry must not be whitespace-only"
+
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(line, encoding="utf-8")
+
+    # Post-write verification: what landed must be exactly the line.
+    written = (output_dir / "entry.txt").read_text(encoding="utf-8")
+    assert written == line, "verification failed: entry.txt does not match the line"
+
+
+if __name__ == "__main__":
+    main()
