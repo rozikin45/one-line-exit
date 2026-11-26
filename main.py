@@ -20,6 +20,8 @@ colleague forwards.
 import os
 from pathlib import Path
 
+# The em dash and apostrophe are literal Unicode (U+2014 / U+2019), which is
+# why the line counts exactly 125 characters, not 127.
 LINE = (
     "I resign as office fire warden \u2014 I spent five years planning "
     "everyone\u2019s escape, and today I am finally using the plan myself."
